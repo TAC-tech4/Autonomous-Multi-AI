@@ -94,6 +94,32 @@ def browser_check(document, title, brief, screenshot):
                 contents = page.locator("main").text_content().casefold()
                 if after.casefold() not in contents or before.casefold() in contents:
                     failures.append(f"Replace all mentions of {before!r} with {after!r} in main.")
+            checks = page.evaluate("""() => {
+              const rgba = value => value.match(/[\\d.]+/g)?.map(Number) ?? [0,0,0,0];
+              const lum = color => color.slice(0,3).map(v => {
+                v /= 255;
+                return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+              }).reduce((n, item, i) => n + item * [.2126,.7152,.0722][i],0);
+              const base = [255,255,255];
+              const mix = (fg,bg) => bg.map((v,i) => v + (fg[i]-v) * (fg[3] ?? 1));
+              function background(node) {
+                if (!node) return base;
+                const fg = rgba(getComputedStyle(node).backgroundColor);
+                return (fg[3] ?? 1) >= 1 ? fg.slice(0,3) : mix(fg,background(node.parentElement));
+              }
+              const ratios = [...document.querySelectorAll('h1, summary, p')].filter(el => el.getClientRects().length)
+                  .map(el => {
+                    const bg = background(el);
+                    const values = [lum(bg),lum(mix(rgba(getComputedStyle(el).color),bg))].sort((a,b)=>a-b);
+                    return (values[1]+.05)/(values[0]+.05);
+                  });
+              return {contrast: Math.round(Math.min(...ratios) * 100) / 100,
+                      smallestSummary: Math.min(...[...document.querySelectorAll('summary')].map(el=>el.getBoundingClientRect().height))};
+            }""")
+            if checks["contrast"] is not None and checks["contrast"] < 4.5:
+                failures.append("Visible heading, paragraph or summary contrast is below 4.5:1. Use hex cream #fff3dc on navy #13254d, or navy text on cream.")
+            if summary.count() and checks["smallestSummary"] < 44:
+                failures.append("Make each summary touch target at least 44px tall. Set display:list-item, min-height:44px, padding:12px and box-sizing:border-box.")
             if summary.count():
                 parent = summary.first.locator("..")
                 was_open = parent.get_attribute("open") is not None
@@ -102,7 +128,8 @@ def browser_check(document, title, brief, screenshot):
                     failures.append("The first disclosure did not toggle when tapped.")
                 summary.first.tap(timeout=4000)
             report = {"checks": {"exactHeading": headings == [title], "mobileWidth": 390,
-                                 "details":details, "keyboardHeadingCount":len(headings)},
+                                 "details":details, "keyboardHeadingCount":len(headings),
+                                 "minimumContrast":checks["contrast"], "minimumSummaryHeight":checks["smallestSummary"]},
                       "headings": page.get_by_role("heading").all_text_contents(),
                       "visibleText": page.locator("main").inner_text()[:620],
                       "failures":failures}

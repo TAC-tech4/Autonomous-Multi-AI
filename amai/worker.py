@@ -114,6 +114,9 @@ class Worker:
                 "Keep the complete output under 750 tokens. Use responsive CSS and meaningful content. "
                 "For FAQ, use one <details><summary>Question?</summary><p>Answer.</p></details> for every question. No buttons. "
                 "Only static HTML and CSS. No images, script, form, external links, or remote resources. "
+                "Use hex color values and high text contrast. If navy and cream are requested, use navy #13254d "
+                "and cream #fff3dc, with foreground and background explicitly set. Cream is not a CSS color name. "
+                "Give summary min-height:44px, padding:12px and box-sizing:border-box. Add generous spacing. "
                 "For revisions preserve unrelated content and layout.\n")
             context = (f"Initial proposal: {plan['content'][:700]}\nIndependent objection: {review['content'][:700]}\n"
                        f"References: {json.dumps(refs,ensure_ascii=False)[:850]}\nPrevious version: {old}")
