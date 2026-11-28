@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101716">
+<meta name="description" content="在手機上查看多模型的規劃、程式與測試。">
+<title>Multi-AI 開發工作台</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" type="module"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span aria-hidden="true">◇</span> Multi-AI 工作台</a><a class="top-link" href="https://github.com/TAC-tech4/Autonomous-Multi-AI">GitHub ↗</a></header>
+<main>
+  <section class="hero">
+    <p id="mode">讀取工作區</p>
+    <h1>從需求到可用網頁</h1>
+    <p>查看兩個模型如何討論、寫程式，並以瀏覽器驗證成果。</p>
+    <a href="https://github.com/codespaces" id="resume" hidden>開啟私有 Codespaces ↗</a>
+  </section>
+  <div class="layout">
+    <section class="sidebar">
+      <form id="request" hidden>
+        <h2>提交需求</h2>
+        <label>接續專案版本<select id="base"><option value="">建立新專案</option></select></label>
+        <label id="title-label">專案名稱<input id="title" maxlength="100" placeholder="例如 臺北飛行社" required></label>
+        <label>自然語言需求<textarea id="brief" minlength="8" maxlength="2400" placeholder="描述用途、需要的內容和可以操作的地方…" rows="5" required></textarea></label>
+        <button>送入佇列</button>
+      </form>
+      <section class="queue" aria-labelledby="queue-title"><h2 id="queue-title">任務</h2><div id="jobs"></div></section>
+    </section>
+    <section class="detail" id="detail" aria-live="off">
+      <div class="placeholder"><h2>任務紀錄</h2><p id="empty">讀取中…</p></div>
+    </section>
+  </div>
+  <p id="notice" role="status"></p>
+</main>
+<footer>Qwen2.5-Coder 1.5B · SmolLM2 1.7B</footer>
+</body>
+</html>
