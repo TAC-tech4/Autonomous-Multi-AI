@@ -111,7 +111,8 @@ class Worker:
                 lambda:research(plan["content"],review["content"],brief),"research")
             contract = (f"{goal}\nReturn ONLY a <style> block followed by one <main> block. "
                 f"The first and only h1 text must be exactly: {title}\n"
-                "Keep the complete output under 750 tokens. Use responsive CSS, meaningful content, and native details/summary for FAQ. "
+                "Keep the complete output under 750 tokens. Use responsive CSS and meaningful content. "
+                "For FAQ, use one <details><summary>Question?</summary><p>Answer.</p></details> for every question. No buttons. "
                 "Only static HTML and CSS. No images, script, form, external links, or remote resources. "
                 "For revisions preserve unrelated content and layout.\n")
             context = (f"Initial proposal: {plan['content'][:700]}\nIndependent objection: {review['content'][:700]}\n"
@@ -139,6 +140,16 @@ class Worker:
                     contract + f"\nBrowser failures: {test['failures']}\nReviewer: {inspection['content'][:850]}"
                     "\nOriginal generated code:\n"+build["content"][:4000]+"\nReturn a complete corrected version.",1050)
                 test = validate(repair,"retest")
+            if test["failures"]:
+                prompt = (contract + "\nFix every failure below in a fresh implementation. "
+                          "Do not copy the prior markup. Start by writing minimal CSS. Then write the exact h1, "
+                          "then a short introduction, then one native details element per requested question. "
+                          "Each details element has a summary then a paragraph. Close main. "
+                          "Use the previous version to preserve facts where applicable.\n"
+                          f"Failures: {test['failures']}\nPrevious valid version: {old[:3800]}\n"
+                          f"Independent reviewer: {inspection['content'][:550]}")
+                alternate = ask("coder","repair2","Qwen 針對未通過的條件重新實作",prompt,1050)
+                test = validate(alternate,"retest2")
             if test["failures"]:
                 raise RuntimeError("；".join(test["failures"]))
             check()

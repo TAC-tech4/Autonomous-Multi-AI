@@ -54,13 +54,13 @@ class Handler(BaseHTTPRequestHandler):
                 kind = "text/html" if kind == "preview" else "text/plain"
                 self.send(200,version["html"].encode(),kind+"; charset=utf-8",headers)
                 return
-        match = re.fullmatch(f"/evidence/({ID})/(test|retest).png",target)
+        match = re.fullmatch(f"/evidence/({ID})/(test|retest|retest2).png",target)
         if match:
             png = DATA / "artifacts" / match[1] / (match[2]+".png")
             if png.is_file():
                 self.send(200,png.read_bytes(),"image/png")
                 return
-        files = {"/":"index.html","/app.js":"app.js","/style.css":"style.css"}
+        files = {"/":"index.html","/app.js":"app.js","/style.css":"style.css","/preview-data.js":"preview-data.js"}
         if target in files:
             file = WEB / files[target]
             self.send(200,file.read_bytes(),mimetypes.guess_type(file.name)[0]+"; charset=utf-8")

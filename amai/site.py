@@ -84,8 +84,16 @@ def browser_check(document, title, brief, screenshot):
                 failures.append("The main landmark must contain at least 75 characters of useful visible content.")
             if page.evaluate("document.documentElement.scrollWidth > window.innerWidth + 2"):
                 failures.append("Fix horizontal scroll of the 390px viewport.")
-            if re.search(r"\bFAQ\b|常見問題|摺疊|折疊", brief, re.I) and details < 2:
-                failures.append("A requested FAQ must contain at least two interactive details and summary elements.")
+            if re.search(r"\bFAQ\b|常見問題|摺疊|折疊", brief, re.I):
+                minimum = 3 if re.search(r"\bthree\b|3\s*(?:interactive|disclosures)|三個|三項", brief, re.I) else 2
+                if details < minimum or summary.count() != details:
+                    failures.append(f"Use at least {minimum} native details/summary disclosures for the FAQ.")
+            replacement = re.search(r"from ([A-Za-z]+) to ([A-Za-z]+)", brief, re.I)
+            if replacement:
+                before, after = replacement.groups()
+                contents = page.locator("main").text_content().casefold()
+                if after.casefold() not in contents or before.casefold() in contents:
+                    failures.append(f"Replace all mentions of {before!r} with {after!r} in main.")
             if summary.count():
                 parent = summary.first.locator("..")
                 was_open = parent.get_attribute("open") is not None

@@ -23,8 +23,6 @@ def main():
         browser = driver.chromium.launch(**args)
         page = browser.new_page(**driver.devices["iPhone 13"])
         page.goto(BASE, wait_until="domcontentloaded")
-        page.locator("#title").fill(TITLE)
-        page.locator("#brief").fill(FIRST)
 
         def submit():
             with page.expect_response(lambda r:r.url.endswith("/api/jobs") and r.request.method == "POST") as ev:
@@ -32,8 +30,16 @@ def main():
             assert ev.value.status == 201, ev.value.text()
             return ev.value.json()["id"]
 
-        first = submit()
-        print("Created first job",first,flush=True)
+        first = os.getenv("AMAI_FIRST_JOB")
+        if first:
+            page.goto(BASE + "/?job=" + first,wait_until="domcontentloaded")
+            page.get_by_role("button",name="恢復").tap()
+            page.wait_for_timeout(4000)
+        else:
+            page.locator("#title").fill(TITLE)
+            page.locator("#brief").fill(FIRST)
+            first = submit()
+        print("First job",first,flush=True)
         def wait_for_job(key):
             last = None
             for _ in range(720):

@@ -1,7 +1,9 @@
+import { previewDocument } from './preview-data.js'
+
 const $ = id => document.getElementById(id)
 const local = !location.hostname.endsWith('.github.io')
 const labels = {queued:'已入列',running:'執行中',paused:'已暫停',failed:'需處理',cancelled:'已取消',completed:'已完成',
-  plan:'擬定方案',counter:'審議方案',research:'研究',write:'開發',review:'程式審查',test:'瀏覽器測試',repair:'修復',retest:'回歸測試',version:'Git 版本'}
+  plan:'擬定方案',counter:'審議方案',research:'研究',write:'開發',review:'程式審查',test:'瀏覽器測試',repair:'修復',repair2:'再次修復',retest:'回歸測試',retest2:'第二次回歸測試',version:'Git 版本'}
 let id = new URL(location.href).searchParams.get('job')
 let data, snapshot, activeJob, busy = false
 let listKey, detailKey
@@ -95,7 +97,7 @@ function eventElement(event) {
     block.append(node('p',payload.failures?.length ? payload.failures.join('；') : '通過'))
     if (payload.checks) {
       block.append(node('pre',JSON.stringify(payload.checks,null,2)))
-      if (local) block.append(anchor('檢查瀏覽器截圖',`./evidence/${event.job}/${event.stage}.png`))
+      block.append(anchor('檢查瀏覽器截圖',`./evidence/${event.job}/${event.stage}.png`))
     }
   }
   return block
@@ -153,7 +155,10 @@ function renderDetail(job) {
     const frame = node('iframe')
     frame.title = '隔離的生成成果'
     frame.setAttribute('sandbox','')
-    frame.src = preview
+    if (local) frame.src = preview
+    else previewDocument(version.id).then(result => { frame.srcdoc = result }).catch(error => {
+      if (frame.isConnected) $('notice').textContent=error.message
+    })
     detail.append(frame)
   } else detail.append(actions)
   for (const [index,event] of job.events.entries()) {
