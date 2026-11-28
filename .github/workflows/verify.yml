@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests
-      - run: node --check web/app.js && node --check web/preview.js
+      - run: for file in web/*.js; do node --input-type=module --check < "$file"; done
       - id: evidence
         run: |
           if test -f web/evidence/workspace.json; then

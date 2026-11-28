@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taipei Flight Club</title><style>body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #13254d;
+    color: #fff3dc;
+    transition: background-color 0.3s ease;
+  }
+
+  h1 {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 36px;
+    color: #fff3dc;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  main {
+    padding: 20px;
+    background-color: #13254d;
+    color: #fff3dc;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  details {
+    margin-bottom: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #13254d;
+    color: #fff3dc;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  summary {
+    min-height: 44px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: #13254d;
+    color: #fff3dc;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+  }
+
+  summary:hover {
+    background-color: #0056b3;
+  }
+
+  p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+  }</style></head><body><main>
+  <h1>Taipei Flight Club</h1>
+
+  <details>
+    <summary>What beginners need to know about Taipei Flight Club?</summary>
+    <p>Taipei Flight Club is an independent aviation club in Taipei. It offers a variety of activities for beginners, including flight simulator practice, Saturday meetups, and more. Beginners should be prepared to learn basic aviation skills and have a good understanding of the rules and regulations of the club.</p>
+  </details>
+
+  <details>
+    <summary>Where can beginners practice flight simulators?</summary>
+    <p>Taipei Flight Club has a dedicated flight simulator practice area where beginners can practice their skills. The area is equipped with the latest flight simulators and is open to all members of the club.</p>
+  </details>
+
+  <details>
+    <summary>What is a Saturday meetup?</summary>
+    <p>A Saturday meetup is a social event that takes place at Taipei Flight Club on Saturdays. Members of the club gather to share their experiences and learn about aviation. The meetup is a great opportunity for beginners to meet other members of the club and get involved in the club&#x27;s activities.</p>
+  </details>
+</main></body></html>

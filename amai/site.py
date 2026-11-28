@@ -113,8 +113,9 @@ def browser_check(document, title, brief, screenshot):
                     const values = [lum(bg),lum(mix(rgba(getComputedStyle(el).color),bg))].sort((a,b)=>a-b);
                     return (values[1]+.05)/(values[0]+.05);
                   });
-              return {contrast: Math.round(Math.min(...ratios) * 100) / 100,
-                      smallestSummary: Math.min(...[...document.querySelectorAll('summary')].map(el=>el.getBoundingClientRect().height))};
+              const targets = [...document.querySelectorAll('summary')].map(el => el.getBoundingClientRect().height);
+              return {contrast: ratios.length ? Math.round(Math.min(...ratios) * 100) / 100 : null,
+                      smallestSummary: targets.length ? Math.min(...targets) : null};
             }""")
             if checks["contrast"] is not None and checks["contrast"] < 4.5:
                 failures.append("Visible heading, paragraph or summary contrast is below 4.5:1. Use hex cream #fff3dc on navy #13254d, or navy text on cream.")
