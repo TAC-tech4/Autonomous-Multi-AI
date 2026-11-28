@@ -6,7 +6,7 @@
 - [私有 Codespaces 管理頁](https://github.com/codespaces)
 - [驗證紀錄](https://github.com/TAC-tech4/Autonomous-Multi-AI/actions)
 
-開啟本儲存庫現有的 Codespace，再開 Ports 的私有 8765 連結。手機使用已登入的 GitHub 瀏覽器。模型在雲端 CPU 執行，無需模型帳號或 API Key。
+手機可直接瀏覽公開驗收記錄與生成成果。新的輸入需由私有主機提供。兩次雲端模型驗收均在 Work 執行，Codespaces 私有部署尚待通過連線及服務監聽驗證。詳見 [PROGRESS.md](PROGRESS.md)。
 
 工作資料在 Codespace 的 `.data/`，請保留該 Codespace。正式環境與其他專案不在這個發布流程內。
 
